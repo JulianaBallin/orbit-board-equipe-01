@@ -20,7 +20,7 @@ Consolida as métricas da Entrega Única, os defeitos encontrados e a análise c
 
 ### 2.1 Aplicação (OrbitBoard)
 
-Nenhum defeito funcional foi confirmado na aplicação. A varredura exploratória da API, além dos 59 testes, exercitou 19 entradas de borda sem encontrar divergência do contrato:
+Nenhum defeito funcional foi confirmado na aplicação. A varredura exploratória da API, além dos 59 testes, exercitou 17 entradas de borda sem encontrar divergência do contrato:
 
 | Entrada explorada | Resposta observada | Avaliação |
 | --- | --- | --- |

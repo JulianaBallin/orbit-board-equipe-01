@@ -1,48 +1,48 @@
 \begin{longtable}{@{}p{7.4cm}p{3.2cm}p{1.6cm}p{1.1cm}p{1.6cm}@{}}
 \rowcolor{TukanoBlack}\tablehead{Teste} & \tablehead{Casos ou requisitos} & \tablehead{Tipo} & \tablehead{ms} & \tablehead{Resultado} \\
 \endhead
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}returns\_\allowbreak{}201\_\allowbreak{}and\_\allowbreak{}persists} & CT01, RF01 & Positivo & 67 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}due\_\allowbreak{}date\_\allowbreak{}before\_\allowbreak{}start\_\allowbreak{}returns\_\allowbreak{}400} & NEW-01, RF01 & Negativo & 3 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}duplicate\_\allowbreak{}name\_\allowbreak{}ignoring\_\allowbreak{}case\_\allowbreak{}returns\_\allowbreak{}409} & CT02, RF01, RF09 & Negativo & 21 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}unknown\_\allowbreak{}owner\_\allowbreak{}returns\_\allowbreak{}400} & NEW-02, RF01 & Negativo & 2 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}only\_\allowbreak{}done\_\allowbreak{}tasks\_\allowbreak{}removes\_\allowbreak{}tasks\_\allowbreak{}in\_\allowbreak{}cascade} & CT22, RF02, RF06 & Positivo & 14 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}pending\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}409\_\allowbreak{}and\_\allowbreak{}keeps\_\allowbreak{}data} & CT21, RF02 & Negativo & 31 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}project\_\allowbreak{}without\_\allowbreak{}tasks\_\allowbreak{}returns\_\allowbreak{}204} & CT23, RF02 & Positivo & 8 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}returns\_\allowbreak{}201\_\allowbreak{}and\_\allowbreak{}persists} & CT01, RF01 & Positivo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}due\_\allowbreak{}date\_\allowbreak{}before\_\allowbreak{}start\_\allowbreak{}returns\_\allowbreak{}400} & NEW-01, RF01 & Negativo & 11 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}duplicate\_\allowbreak{}name\_\allowbreak{}ignoring\_\allowbreak{}case\_\allowbreak{}returns\_\allowbreak{}409} & CT02, RF01, RF09 & Negativo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}unknown\_\allowbreak{}owner\_\allowbreak{}returns\_\allowbreak{}400} & NEW-02, RF01 & Negativo & 4 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}only\_\allowbreak{}done\_\allowbreak{}tasks\_\allowbreak{}removes\_\allowbreak{}tasks\_\allowbreak{}in\_\allowbreak{}cascade} & CT22, RF02, RF06 & Positivo & 9 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}pending\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}409\_\allowbreak{}and\_\allowbreak{}keeps\_\allowbreak{}data} & CT21, RF02 & Negativo & 10 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}project\_\allowbreak{}without\_\allowbreak{}tasks\_\allowbreak{}returns\_\allowbreak{}204} & CT23, RF02 & Positivo & 5 & \vpass \\
 \texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}unknown\_\allowbreak{}project\_\allowbreak{}returns\_\allowbreak{}404} & CT24, RF02, RF09 & Negativo & 2 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}list\_\allowbreak{}projects\_\allowbreak{}returns\_\allowbreak{}array\_\allowbreak{}with\_\allowbreak{}seed\_\allowbreak{}data} & NEW-03, RF01 & Positivo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[2-400]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 6 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[3-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 3 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[4-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[79-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 5 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[80-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[81-400]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}update\_\allowbreak{}project\_\allowbreak{}changes\_\allowbreak{}fields} & NEW-04, RF01 & Positivo & 11 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}list\_\allowbreak{}projects\_\allowbreak{}returns\_\allowbreak{}array\_\allowbreak{}with\_\allowbreak{}seed\_\allowbreak{}data} & NEW-03, RF01 & Positivo & 3 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[2-400]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[3-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 6 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[4-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[79-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 4 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[80-201]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 7 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}project\_\allowbreak{}name\_\allowbreak{}length\_\allowbreak{}boundaries[81-400]} & CT09, CT10, CT11, CT12, CT13, CT14, RF01 & Positivo & 10 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}update\_\allowbreak{}project\_\allowbreak{}changes\_\allowbreak{}fields} & NEW-04, RF01 & Positivo & 13 & \vpass \\
 \texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}task\_\allowbreak{}for\_\allowbreak{}unknown\_\allowbreak{}project\_\allowbreak{}is\_\allowbreak{}rejected} & CT04, RF05, RF09 & Negativo & 3 & \vpass \\
 \texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}task\_\allowbreak{}without\_\allowbreak{}due\_\allowbreak{}date\_\allowbreak{}and\_\allowbreak{}assignee} & CT03, RF05, RF06 & Positivo & 8 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}204\_\allowbreak{}and\_\allowbreak{}removes\_\allowbreak{}resource} & NEW-10, RF05 & Positivo & 23 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}filters\_\allowbreak{}return\_\allowbreak{}the\_\allowbreak{}intersection} & CT05, RF07 & Positivo & 24 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}filters\_\allowbreak{}without\_\allowbreak{}match\_\allowbreak{}return\_\allowbreak{}empty\_\allowbreak{}list} & CT06, RF07 & Positivo & 7 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}get\_\allowbreak{}unknown\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}404} & NEW-09, RF09 & Negativo & 5 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}move\_\allowbreak{}task\_\allowbreak{}updates\_\allowbreak{}column\_\allowbreak{}and\_\allowbreak{}position} & NEW-08, RF06 & Positivo & 21 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}search\_\allowbreak{}filter\_\allowbreak{}is\_\allowbreak{}case\_\allowbreak{}insensitive} & NEW-05, RF07 & Positivo & 7 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}status\_\allowbreak{}change\_\allowbreak{}is\_\allowbreak{}recorded\_\allowbreak{}once\_\allowbreak{}in\_\allowbreak{}history} & CT29, RF06 & Positivo & 48 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}status\_\allowbreak{}change\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}value\_\allowbreak{}returns\_\allowbreak{}400} & NEW-07, RF06, RF09 & Negativo & 18 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[0h-400h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 6 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[199h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[1h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 7 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}204\_\allowbreak{}and\_\allowbreak{}removes\_\allowbreak{}resource} & NEW-10, RF05 & Positivo & 12 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}filters\_\allowbreak{}return\_\allowbreak{}the\_\allowbreak{}intersection} & CT05, RF07 & Positivo & 6 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}filters\_\allowbreak{}without\_\allowbreak{}match\_\allowbreak{}return\_\allowbreak{}empty\_\allowbreak{}list} & CT06, RF07 & Positivo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}get\_\allowbreak{}unknown\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}404} & NEW-09, RF09 & Negativo & 3 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}move\_\allowbreak{}task\_\allowbreak{}updates\_\allowbreak{}column\_\allowbreak{}and\_\allowbreak{}position} & NEW-08, RF06 & Positivo & 7 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}search\_\allowbreak{}filter\_\allowbreak{}is\_\allowbreak{}case\_\allowbreak{}insensitive} & NEW-05, RF07 & Positivo & 3 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}status\_\allowbreak{}change\_\allowbreak{}is\_\allowbreak{}recorded\_\allowbreak{}once\_\allowbreak{}in\_\allowbreak{}history} & CT29, RF06 & Positivo & 8 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}status\_\allowbreak{}change\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}value\_\allowbreak{}returns\_\allowbreak{}400} & NEW-07, RF06, RF09 & Negativo & 8 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[0h-400h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[199h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 7 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[1h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 8 & \vpass \\
 \texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[200h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[201h-400h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 5 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[2h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 5 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}update\_\allowbreak{}task\_\allowbreak{}changes\_\allowbreak{}fields} & NEW-06, RF05 & Positivo & 32 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}generates\_\allowbreak{}initials} & CT07, RF03 & Positivo & 14 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}duplicate\_\allowbreak{}email\_\allowbreak{}ignoring\_\allowbreak{}case\_\allowbreak{}returns\_\allowbreak{}409} & CT08, RF03, RF09 & Negativo & 10 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[email-sem-arroba]} & NEW-11, RF03, RF09 & Negativo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[name-ab]} & NEW-11, RF03, RF09 & Negativo & 4 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[role-x]} & NEW-11, RF03, RF09 & Negativo & 5 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}dashboard\_\allowbreak{}counts\_\allowbreak{}new\_\allowbreak{}overdue\_\allowbreak{}task} & CT30, RF08 & Positivo & 18 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}links\_\allowbreak{}returns\_\allowbreak{}409\_\allowbreak{}with\_\allowbreak{}counts} & CT25, CT26, CT27, RF04 & Negativo & 14 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}member\_\allowbreak{}without\_\allowbreak{}links\_\allowbreak{}returns\_\allowbreak{}204} & CT28, RF04 & Positivo & 14 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}unknown\_\allowbreak{}member\_\allowbreak{}returns\_\allowbreak{}404} & NEW-13, RF04, RF09 & Negativo & 6 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}health\_\allowbreak{}check\_\allowbreak{}reports\_\allowbreak{}healthy} & NEW-14, RF09 & Positivo & 3 & \vpass \\
-\texttt{\scriptsize test\_\allowbreak{}update\_\allowbreak{}member\_\allowbreak{}keeps\_\allowbreak{}own\_\allowbreak{}email\_\allowbreak{}and\_\allowbreak{}recalculates\_\allowbreak{}initials} & NEW-12, RF03 & Positivo & 15 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[201h-400h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 3 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}task\_\allowbreak{}estimated\_\allowbreak{}hours\_\allowbreak{}boundaries[2h-201h]} & CT15, CT16, CT17, CT18, CT19, CT20, RF05 & Positivo & 7 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}update\_\allowbreak{}task\_\allowbreak{}changes\_\allowbreak{}fields} & NEW-06, RF05 & Positivo & 5 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}generates\_\allowbreak{}initials} & CT07, RF03 & Positivo & 4 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}duplicate\_\allowbreak{}email\_\allowbreak{}ignoring\_\allowbreak{}case\_\allowbreak{}returns\_\allowbreak{}409} & CT08, RF03, RF09 & Negativo & 3 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[email-sem-arroba]} & NEW-11, RF03, RF09 & Negativo & 1 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[name-ab]} & NEW-11, RF03, RF09 & Negativo & 1 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[role-x]} & NEW-11, RF03, RF09 & Negativo & 1 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}dashboard\_\allowbreak{}counts\_\allowbreak{}new\_\allowbreak{}overdue\_\allowbreak{}task} & CT30, RF08 & Positivo & 4 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}links\_\allowbreak{}returns\_\allowbreak{}409\_\allowbreak{}with\_\allowbreak{}counts} & CT25, CT26, CT27, RF04 & Negativo & 11 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}member\_\allowbreak{}without\_\allowbreak{}links\_\allowbreak{}returns\_\allowbreak{}204} & CT28, RF04 & Positivo & 3 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}delete\_\allowbreak{}unknown\_\allowbreak{}member\_\allowbreak{}returns\_\allowbreak{}404} & NEW-13, RF04, RF09 & Negativo & 1 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}health\_\allowbreak{}check\_\allowbreak{}reports\_\allowbreak{}healthy} & NEW-14, RF09 & Positivo & 1 & \vpass \\
+\texttt{\scriptsize test\_\allowbreak{}update\_\allowbreak{}member\_\allowbreak{}keeps\_\allowbreak{}own\_\allowbreak{}email\_\allowbreak{}and\_\allowbreak{}recalculates\_\allowbreak{}initials} & NEW-12, RF03 & Positivo & 3 & \vpass \\
 \end{longtable}

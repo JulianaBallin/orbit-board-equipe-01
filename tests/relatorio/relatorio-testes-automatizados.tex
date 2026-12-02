@@ -438,7 +438,7 @@ Operações de API cobertas & 19 de 19 operações HTTP, incluindo \textit{healt
 Cenários negativos & \ApiNeg{} na API e \UiNeg{} na UI, mais os limites inferior e superior parametrizados \\ \hline
 Rastreabilidade & 30 de 30 casos manuais e 15 requisitos novos \\ \hline
 Evidências & Relatórios HTML, JUnit XML, JSON, 36 capturas de tela e este PDF \\ \hline
-Extras & Testes de unidade, cobertura de código, mocks e CI/CD com \textit{badge}
+Extras & Os sete itens: unidade, TDD, cobertura, mocks, CI/CD com \textit{badge}, mutation testing e relatório de qualidade
 \end{tabularx}
 \endgroup
 \end{table}
@@ -649,7 +649,8 @@ Relatório HTML da UI & \texttt{tests/evidencias/ui/relatorio.html} \\ \hline
 JUnit XML & \texttt{evidencias/api/junit.xml} e \texttt{evidencias/ui/junit.xml} \\ \hline
 Resultados em JSON & \texttt{evidencias/api/resultados.json} e \texttt{evidencias/ui/resultados.json} \\ \hline
 Capturas de tela & \texttt{evidencias/ui/capturas/} (passos) e \texttt{evidencias/ui/capturas/finais/} (final de cada teste) \\ \hline
-Testes de unidade e cobertura & \texttt{evidencias/unitarios/frontend-cobertura.txt} \\ \hline
+Testes de unidade e cobertura & \texttt{evidencias/unitarios/} (frontend e python) \\ \hline
+Mutation testing e TDD & \texttt{evidencias/mutation/} e \texttt{evidencias/tdd/} \\ \hline
 Pipeline & Job \texttt{functional-tests} em \texttt{.github/workflows/ci.yml}, com publicação da pasta \texttt{tests/evidencias}
 \end{tabularx}
 \endgroup
@@ -659,6 +660,8 @@ Pipeline & Job \texttt{functional-tests} em \texttt{.github/workflows/ci.yml}, c
 
 \begin{lstlisting}[style=evid]
 API: 44 passed        UI: 15 passed (Chromium)
+Unidade (ferramentas): 35 passed, cobertura 100%
+Mutation testing (mutmut): 51 de 51 mutantes mortos
 Execucao em paralelo (pytest -n 2): 59 passed em 5,13 s
 Repeticao: tres execucoes consecutivas sem falha
 \end{lstlisting}
@@ -681,24 +684,48 @@ Contêineres do teste & 0 & 2 (54 MB e 10 MB de memória) & 0
 % =============================== 9 ===============================
 \section{Pontos extras}
 
+Todos os sete itens extras do enunciado foram entregues, cada um com evidência no repositório.
+
 \begin{table}[H]
 \centering
 \caption{Itens extras entregues e evidências}
-\begingroup\arrayrulecolor{TukanoLine}
-\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{3.6cm} X}
-Testes de unidade & 131 testes em 17 arquivos (vitest) e testes xUnit em \texttt{backend/OrbitBoard.Api.Tests}, cobrindo páginas, componentes, serviços, utilitários e o cliente HTTP \\ \hline
-Cobertura de código & 95,27\% de instruções, 86,96\% de ramos e 95,33\% de linhas no frontend. Todos os módulos testados ficam acima de 70\% \\ \hline
-Mocks e stubs & \texttt{vi.mock}, \texttt{vi.fn} e \texttt{vi.spyOn} isolam a API HTTP e o serviço de tema nos testes de páginas e componentes \\ \hline
-CI/CD & GitHub Actions com os jobs backend, frontend, containers e \texttt{functional-tests}, executados a cada push e pull request, com \textit{badge} no README
+\begingroup\arrayrulecolor{TukanoLine}\small
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{3.3cm} X}
+Testes de unidade & Três frentes: 131 testes de frontend (vitest, 17 arquivos), testes xUnit do backend e 35 testes das ferramentas de teste (pytest, 4 módulos: \texttt{traceability}, \texttt{latex}, \texttt{catalog} e \texttt{api\_client}) \\ \hline
+TDD & Dois ciclos red-green-refactor com seis commits no histórico (\texttt{3fb58dd}, \texttt{379c8ad}, \texttt{74bdff3} e \texttt{13b1bec}, \texttt{8dfd915}, \texttt{3ce3c70}). Evidência em \texttt{tests/evidencias/tdd/CICLOS-TDD.md} \\ \hline
+Cobertura de código & 100\% de instruções e ramos nas ferramentas (coverage.py, \texttt{tests/evidencias/unitarios/python}) e 95,27\% de instruções no frontend (v8). Todos os módulos testados passam de 70\% \\ \hline
+Mocks e stubs & \texttt{unittest.mock} isola a camada HTTP (\texttt{requests.Session}) nos testes do cliente e da fábrica de dados. O frontend usa \texttt{vi.mock}, \texttt{vi.fn} e \texttt{vi.spyOn} \\ \hline
+Pipeline de CI/CD & GitHub Actions com seis jobs, incluindo \texttt{functional-tests} e \texttt{tooling-unit-tests}, a cada push e pull request, com \textit{badge} no README \\ \hline
+Mutation testing & mutmut nas ferramentas: 51 de 51 mutantes mortos (100\%). A primeira rodada matou 47 de 51 (92,2\%) e revelou lacunas de teste, corrigidas depois \\ \hline
+Relatório de qualidade & \texttt{tests/RELATORIO-QUALIDADE.md}: métricas consolidadas, defeitos com status e análise crítica
+\end{tabularx}
+\endgroup
+\end{table}
+
+\section{Relatório de qualidade}
+
+A íntegra está em \texttt{tests/RELATORIO-QUALIDADE.md}. Em resumo:
+
+\begin{table}[H]
+\centering
+\caption{Métricas consolidadas}
+\begingroup\arrayrulecolor{TukanoLine}\small
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{5.2cm} X}
+Testes funcionais & 59 de 59 aprovados (44 de API e 15 de UI), 18 negativos \\ \hline
+Rastreabilidade & 30 de 30 casos manuais automatizados \\ \hline
+Unidade das ferramentas & 35 testes, 100\% de cobertura \\ \hline
+Unidade do frontend & 131 testes, 95,27\% de cobertura \\ \hline
+Mutation testing & 51 de 51 mutantes mortos \\ \hline
+Defeitos da aplicação & Nenhum confirmado em 17 entradas de borda exploradas além dos 59 testes \\ \hline
+Defeitos das suítes e ferramentas & 7 registrados, 6 corrigidos e 1 aberto (runtime .NET 8 ausente na máquina local, coberto pelo CI)
 \end{tabularx}
 \endgroup
 \end{table}
 
 \begin{warningbox}
-\textbf{Itens não entregues:} TDD (não há histórico red-green-refactor), mutation testing e relatório de qualidade. Eles não constam na seção Extras do README.
+\textbf{Análise crítica:} os 100\% de mutantes mortos valem para as ferramentas de teste, não para a aplicação. Os testes de UI rodam somente em Chromium, e o teste de arraste é o mais sensível a mudanças de layout. Próximos passos: Firefox e WebKit no CI, mutation testing no frontend e no backend, verificação de acessibilidade com axe e cobertura do backend com Coverlet.
 \end{warningbox}
 
-% =============================== 10 ===============================
 \section{Limitações e riscos}
 
 \begin{itemize}

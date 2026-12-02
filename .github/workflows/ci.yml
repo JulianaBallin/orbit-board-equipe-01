@@ -122,3 +122,40 @@ jobs:
       - name: Stop the application
         if: always()
         run: make tests-down
+
+  tooling-unit-tests:
+    name: Unit tests, coverage and mutation (test tooling)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m venv tests/.venv-orbitboard-testes
+          tests/.venv-orbitboard-testes/bin/pip install -r tests/requirements.txt
+
+      - name: Unit tests with coverage
+        run: make tests-unit-python
+
+      - name: Mutation testing
+        run: make tests-mutation
+
+      - name: Upload coverage and mutation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tooling-unit-evidence
+          path: |
+            tests/evidencias/unitarios/python
+            tests/evidencias/mutation
+          retention-days: 30

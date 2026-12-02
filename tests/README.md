@@ -71,28 +71,32 @@ Os 30 casos manuais (CT01 a CT30) têm ao menos um teste automatizado. Os testes
 
 <h2 align="center">Instalação e execução</h2>
 
-Todos os comandos partem da pasta `tests/`.
+Os alvos de teste fazem parte do `Makefile` da raiz do repositório (definidos em [tests.mk](tests.mk)). Execute a partir da raiz:
 
 ```bash
-cd tests
-make setup      # cria .venv-orbitboard-testes, instala dependências e o Chromium
-make up         # sobe frontend e backend (Docker, com limites de CPU, memória e logs)
-make test-api   # suíte de API
-make test-ui    # suíte de UI
-make test-all   # as duas suítes e a matriz de rastreabilidade
-make down       # encerra a aplicação e remove os volumes
+make tests-setup       # cria tests/.venv-orbitboard-testes, instala dependências e o Chromium
+make tests-up          # sobe frontend e backend (Docker, com limites de CPU, memória e logs)
+make tests-api         # suíte de API
+make tests-ui          # suíte de UI
+make tests-functional  # as duas suítes e a matriz de rastreabilidade
+make tests-unit        # unidade: ferramentas Python, backend e frontend
+make tests-mutation    # mutation testing das ferramentas
+make tests-report      # relatório em PDF
+make tests-down        # encerra a aplicação e remove os volumes
 ```
 
-`make menu` abre o menu interativo com as mesmas opções.
+`make menu` abre o menu interativo (opções 13 a 19) e `make tests-help` lista os alvos.
 
 ### Comandos diretos (sem make)
 
 ```bash
+cd tests
 python3 -m venv .venv-orbitboard-testes
 .venv-orbitboard-testes/bin/pip install -r requirements.txt
 .venv-orbitboard-testes/bin/playwright install chromium
-.venv-orbitboard-testes/bin/pytest api   # suíte de API
-.venv-orbitboard-testes/bin/pytest ui    # suíte de UI
+.venv-orbitboard-testes/bin/pytest functional/api   # suíte de API
+.venv-orbitboard-testes/bin/pytest functional/ui    # suíte de UI
+.venv-orbitboard-testes/bin/pytest unit --cov       # unidade das ferramentas
 ```
 
 ### Aplicação alvo em outros endereços
@@ -105,7 +109,7 @@ python3 -m venv .venv-orbitboard-testes
 ### Execução com a aplicação já no ar (modo depuração)
 
 ```bash
-.venv-orbitboard-testes/bin/pytest ui --headed --slowmo 300
+cd tests && .venv-orbitboard-testes/bin/pytest functional/ui --headed --slowmo 300
 ```
 
 ---
@@ -128,44 +132,16 @@ python3 -m venv .venv-orbitboard-testes
 
 ```text
 tests/
-|-- api/                       # testes de API (projetos, tarefas, equipe, dashboard e saúde)
-|-- ui/                        # testes de UI (projetos, tarefas, equipe e dashboard)
-|-- support/                   # cliente HTTP e fábrica de dados com limpeza
-|-- scripts/                   # gerador da matriz de rastreabilidade
-|-- relatorio/                 # relatório em LaTeX e PDF com capturas de tela
-|-- evidencias/                # relatórios HTML, JUnit XML, JSON e capturas
-|-- docker-compose.testes.yml  # limites de recursos e logs para o ambiente de teste
-|-- conftest.py                # fixtures, captura de tela e resultados
-|-- Makefile                   # make menu
-|-- RASTREABILIDADE.md         # tabela teste -> caso manual ou requisito
-`-- requirements.txt
+├── functional/{api,ui,support}   # suítes funcionais e fábrica de dados
+├── unit/                         # testes de unidade das ferramentas (com mocks)
+├── tooling/                      # catálogo, rastreabilidade e LaTeX (desenvolvidos com TDD)
+├── scripts/                      # geradores de rastreabilidade e tabelas do relatório
+├── evidencias/{api,ui,unitarios,mutation,tdd}
+├── relatorio/                    # relatório em LaTeX e PDF
+├── tests.mk                      # alvos do Makefile da raiz
+├── docker-compose.tests.yml      # limites de recursos e logs do ambiente de teste
+├── RASTREABILIDADE.md
+└── RELATORIO-QUALIDADE.md
 ```
 
----
-
-<h2 align="center">Evidências de execução</h2>
-
-| Evidência | Arquivo |
-| --- | --- |
-| Relatório HTML da API | [evidencias/relatorio-api.html](evidencias/relatorio-api.html) |
-| Relatório HTML da UI | [evidencias/relatorio-ui.html](evidencias/relatorio-ui.html) |
-| JUnit XML | [evidencias/junit-api.xml](evidencias/junit-api.xml), [evidencias/junit-ui.xml](evidencias/junit-ui.xml) |
-| Capturas de tela dos passos | [evidencias/capturas/](evidencias/capturas/) |
-| Capturas finais de cada teste | [evidencias/capturas/finais/](evidencias/capturas/finais/) |
-| Relatório com capturas (PDF) | [relatorio/relatorio-tests.pdf](relatorio/relatorio-tests.pdf) |
-| Rastreabilidade | [RASTREABILIDADE.md](RASTREABILIDADE.md) |
-
-Em cada push e pull request, o job `functional-tests` do [workflow de CI](../.github/workflows/ci.yml) executa as duas suítes e publica a pasta `evidencias/` como artefato.
-
----
-
-<h2 align="center">Extras</h2>
-
-| Item extra | Onde está | Evidência |
-| --- | --- | --- |
-| Testes de unidade | `frontend/src/**/*.test.js(x)` (vitest) e `backend/OrbitBoard.Api.Tests` (xUnit) | 17 arquivos e 131 testes de frontend aprovados. Saída em [evidencias/unitarios-frontend-cobertura.txt](evidencias/unitarios-frontend-cobertura.txt) |
-| Cobertura de código | `npm run test:coverage` em `frontend/` | 95,27% de instruções e 95,33% de linhas, acima de 70% em todos os módulos testados |
-| Mocks ou stubs | `vi.mock`, `vi.fn` e `vi.spyOn` nos testes de `frontend/src` | A API HTTP e o serviço de tema são isolados nos testes de páginas e componentes |
-| Pipeline de CI/CD | [.github/workflows/ci.yml](../.github/workflows/ci.yml) | Badge no [README principal](../README.mdx). Jobs: backend, frontend, containers e functional-tests |
-
-Itens não entregues: TDD, mutation testing e relatório de qualidade.
+Status da entrega, evidências de cada item e a seção Extras estão no [README principal](../README.mdx).
