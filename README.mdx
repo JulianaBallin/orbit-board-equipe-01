@@ -11,6 +11,12 @@
   </em>
 </p>
 
+<p align="center">
+  <a href="https://github.com/JulianaBallin/orbit-board-equipe-01/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/JulianaBallin/orbit-board-equipe-01/actions/workflows/ci.yml/badge.svg?branch=main" />
+  </a>
+</p>
+
 ---
 
 <h2 align="center">Tecnologias utilizadas</h2>
@@ -150,6 +156,32 @@ docker compose logs --follow
 ```bash
 docker compose down
 ```
+
+---
+
+<h2 align="center">Testes funcionais automatizados</h2>
+
+A pasta [testes-automatizados/](testes-automatizados/) contém a Entrega Única da disciplina ESTCMP069: 44 testes de API (pytest e requests) e 15 testes de UI (Playwright), com rastreabilidade para os 30 casos manuais da Entrega 1.
+
+| Etapa | Comando (dentro de `testes-automatizados/`) |
+| --- | --- |
+| Instalar | `make setup` |
+| Subir a aplicação | `make up` |
+| Suíte de API | `make test-api` |
+| Suíte de UI | `make test-ui` |
+| Todas as suítes e rastreabilidade | `make test-all` |
+| Encerrar | `make down` |
+
+Detalhes, pré-requisitos e decisões estão em [testes-automatizados/README.md](testes-automatizados/README.md). A tabela de rastreabilidade está em [RASTREABILIDADE.md](testes-automatizados/RASTREABILIDADE.md) e o relatório com capturas de tela em [PDF](testes-automatizados/relatorio/relatorio-testes-automatizados.pdf).
+
+<h3 align="center">Extras</h3>
+
+| Item extra | Onde está |
+| --- | --- |
+| Testes de unidade (vitest e xUnit) | `frontend/src/**/*.test.js(x)` e `backend/OrbitBoard.Api.Tests` |
+| Cobertura de código (95,27% de instruções no frontend) | [evidência](testes-automatizados/evidencias/unitarios-frontend-cobertura.txt) |
+| Mocks e stubs (`vi.mock`, `vi.fn`, `vi.spyOn`) | `frontend/src/**/*.test.js(x)` |
+| Pipeline de CI/CD com badge | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
 ---
 
