@@ -10,6 +10,19 @@
 
 ---
 
+<h2 align="center">Autoria</h2>
+
+O OrbitBoard foi desenvolvido pela Equipe 01 do projeto original (ver [contribuições](../docs/contribuicoes.md)). As suítes de teste, a rastreabilidade e o relatório são de autoria da **Equipe Tukano**.
+
+| Integrante da Equipe Tukano | GitHub |
+| --- | --- |
+| Ana Beatriz Maciel Nunes | [@anabeatrizmaciel](https://github.com/anabeatrizmaciel) |
+| Fernando Luiz da Silva Freire | [@Fernando-Luizz](https://github.com/Fernando-Luizz) |
+| Juliana Ballin Lima | [@JulianaBallin](https://github.com/JulianaBallin) |
+| Marcelo Heitor de Almeida Lira | [@Marcelo-Heitor-de-Almeida-Lira](https://github.com/Marcelo-Heitor-de-Almeida-Lira) |
+
+---
+
 <h2 align="center">Tecnologias</h2>
 
 <div align="center">
