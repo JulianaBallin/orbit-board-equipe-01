@@ -1,0 +1,18 @@
+...................................                                      [100%]
+- generated xml file: /home/julianalima/Documentos/uea/topicos-especiais-computacao/entrega-2/orbit-board-equipe-01/tests/evidencias/unitarios/python/junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                               Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------
+functional/support/__init__.py         0      0      0      0   100%
+functional/support/api_client.py      66      0      6      0   100%
+tooling/__init__.py                    0      0      0      0   100%
+tooling/catalog.py                     2      0      0      0   100%
+tooling/latex.py                       6      0      0      0   100%
+tooling/traceability.py               12      0      6      0   100%
+------------------------------------------------------------------------------
+TOTAL                                 86      0     12      0   100%
+Coverage HTML written to dir evidencias/unitarios/python/html
+Coverage XML written to file evidencias/unitarios/python/coverage.xml
+35 passed in 0.13s

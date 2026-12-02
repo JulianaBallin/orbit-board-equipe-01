@@ -8,7 +8,7 @@ TESTS_COMPOSE  := $(COMPOSE) -f docker-compose.yml -f $(TESTS_DIR)/docker-compos
 TESTS_EVIDENCE := $(TESTS_DIR)/evidencias
 
 .PHONY: tests-help tests-venv tests-setup tests-up tests-down tests-health tests-api tests-ui \
-	tests-functional tests-unit tests-all tests-report tests-clean
+	tests-functional tests-unit tests-unit-python tests-mutation tests-all tests-report tests-clean
 
 tests-help:
 	@printf "$(BLUE)Alvos de teste$(RESET)\n"
@@ -17,7 +17,9 @@ tests-help:
 	@printf "  make tests-api         Suite funcional de API (pytest + requests)\n"
 	@printf "  make tests-ui          Suite funcional de UI (pytest + Playwright)\n"
 	@printf "  make tests-functional  API e UI, com evidencias e matriz de rastreabilidade\n"
-	@printf "  make tests-unit        Testes de unidade do backend (xUnit) e do frontend (vitest)\n"
+	@printf "  make tests-unit        Unidade: ferramentas Python, backend (xUnit) e frontend (vitest)\n"
+	@printf "  make tests-unit-python Unidade das ferramentas de teste, com cobertura (coverage.py)\n"
+	@printf "  make tests-mutation    Mutation testing das ferramentas de teste (mutmut)\n"
 	@printf "  make tests-all         Unidade e funcionais\n"
 	@printf "  make tests-report      Relatorio em PDF com as capturas de tela\n"
 	@printf "  make tests-down        Encerra a aplicacao de teste e remove volumes\n"
@@ -56,7 +58,22 @@ tests-functional:
 	@$(MAKE) --no-print-directory tests-ui
 	@$(TESTS_PY) $(TESTS_DIR)/scripts/gerar_rastreabilidade.py
 
-tests-unit: test
+tests-unit-python:
+	@mkdir -p $(TESTS_EVIDENCE)/unitarios/python
+	@cd $(TESTS_DIR) && .venv-orbitboard-testes/bin/pytest unit -p no:cacheprovider -q --cov --cov-report=term-missing \
+		--cov-report=xml:evidencias/unitarios/python/coverage.xml --cov-report=html:evidencias/unitarios/python/html \
+		--junitxml=evidencias/unitarios/python/junit.xml | tee evidencias/unitarios/python/cobertura.txt
+	@rm -f $(TESTS_DIR)/.coverage
+
+tests-mutation:
+	@mkdir -p $(TESTS_EVIDENCE)/mutation
+	@cd $(TESTS_DIR) && rm -rf mutants && .venv-orbitboard-testes/bin/mutmut run
+	@cd $(TESTS_DIR) && .venv-orbitboard-testes/bin/mutmut export-cicd-stats >/dev/null \
+		&& cp mutants/mutmut-cicd-stats.json evidencias/mutation/mutmut-estatisticas.json
+	@cd $(TESTS_DIR) && .venv-orbitboard-testes/bin/mutmut results --all true 2>/dev/null > evidencias/mutation/mutmut-resultados.txt
+	@cat $(TESTS_EVIDENCE)/mutation/mutmut-estatisticas.json
+
+tests-unit: tests-unit-python test
 
 tests-all: tests-unit tests-functional
 

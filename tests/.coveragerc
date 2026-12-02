@@ -1,0 +1,6 @@
+[run]
+source = tooling, functional/support
+branch = True
+
+[report]
+show_missing = True
