@@ -9,23 +9,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tooling.catalog import MANUAL_CASES, NEW_REQUIREMENTS  # noqa: E402
+from tooling.latex import escape as esc, status_cell  # noqa: E402
 from tooling.traceability import short_name as short  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EVID = ROOT / "evidencias"
 
 
-def esc(text: str) -> str:
-    return (text.replace("\\", r"\textbackslash{}").replace("_", r"\_\allowbreak{}")
-            .replace("&", r"\&").replace("%", r"\%").replace("#", r"\#"))
-
-
 def load(suite: str) -> list[dict]:
     return json.loads((EVID / suite / "resultados.json").read_text(encoding="utf-8"))
-
-
-def status_cell(outcome: str) -> str:
-    return r"\vpass" if outcome == "passed" else r"\vfail"
 
 
 def suite_table(suite: str, entries: list[dict]) -> str:
