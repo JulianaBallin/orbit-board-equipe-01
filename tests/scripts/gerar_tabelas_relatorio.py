@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from gerar_rastreabilidade import MANUAL_CASES, NEW_REQUIREMENTS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tooling.catalog import MANUAL_CASES, NEW_REQUIREMENTS  # noqa: E402
+from tooling.traceability import short_name as short  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EVID = ROOT / "evidencias"
@@ -17,10 +18,6 @@ EVID = ROOT / "evidencias"
 def esc(text: str) -> str:
     return (text.replace("\\", r"\textbackslash{}").replace("_", r"\_\allowbreak{}")
             .replace("&", r"\&").replace("%", r"\%").replace("#", r"\#"))
-
-
-def short(nodeid: str) -> str:
-    return re.sub(r"\[chromium\]$", "", nodeid.split("::", 1)[-1])
 
 
 def load(suite: str) -> list[dict]:
