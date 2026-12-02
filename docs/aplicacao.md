@@ -286,7 +286,7 @@ orbit-board-equipe-01/
 │   ├── evidencias-testes.md
 │   ├── fluxo-git.md
 │   └── registro-ajustes.md
-├── testes-automatizados/      # suítes de UI e API, evidências e relatório (Entrega Única)
+├── tests/      # suítes de UI e API, evidências e relatório (Entrega Única)
 ├── .env.example
 ├── .gitignore
 ├── Makefile

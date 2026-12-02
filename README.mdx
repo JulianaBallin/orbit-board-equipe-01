@@ -24,19 +24,19 @@ Todos os itens do checklist da Entrega Única estão a um clique de distância.
 
 | Item exigido | Onde está |
 | --- | --- |
-| Repositório com todo o código de teste | [testes-automatizados/](testes-automatizados/) (branch `main`) |
-| Suíte de UI com ao menos 3 fluxos críticos | 4 fluxos em [testes-automatizados/ui/](testes-automatizados/ui/) |
-| Suíte de API com ao menos 5 endpoints | 44 testes e 19 operações em [testes-automatizados/api/](testes-automatizados/api/) |
-| Tabela de rastreabilidade | [RASTREABILIDADE.md](testes-automatizados/RASTREABILIDADE.md) |
-| README com instruções de execução | [Início rápido](#início-rápido) abaixo e [README detalhado dos testes](testes-automatizados/README.md) |
-| Evidência de execução | [Relatório HTML da API](testes-automatizados/evidencias/relatorio-api.html), [relatório HTML da UI](testes-automatizados/evidencias/relatorio-ui.html), [JUnit XML](testes-automatizados/evidencias/) e [capturas de tela](testes-automatizados/evidencias/capturas/) |
+| Repositório com todo o código de teste | [tests/](tests/) (branch `main`) |
+| Suíte de UI com ao menos 3 fluxos críticos | 4 fluxos em [tests/ui/](tests/ui/) |
+| Suíte de API com ao menos 5 endpoints | 44 testes e 19 operações em [tests/api/](tests/api/) |
+| Tabela de rastreabilidade | [RASTREABILIDADE.md](tests/RASTREABILIDADE.md) |
+| README com instruções de execução | [Início rápido](#início-rápido) abaixo e [README detalhado dos testes](tests/README.md) |
+| Evidência de execução | [Relatório HTML da API](tests/evidencias/api/relatorio.html), [relatório HTML da UI](tests/evidencias/ui/relatorio.html), [JUnit XML](tests/evidencias/) e [capturas de tela](tests/evidencias/capturas/) |
 | Seção Extras | [Extras](#extras) abaixo |
 
 <div align="center">
 
 | Relatório em PDF com capturas | Pipeline de CI | Documentação da aplicação |
 | :---: | :---: | :---: |
-| [relatorio-testes-automatizados.pdf](testes-automatizados/relatorio/relatorio-testes-automatizados.pdf) | [GitHub Actions](https://github.com/JulianaBallin/orbit-board-equipe-01/actions) | [docs/aplicacao.md](docs/aplicacao.md) |
+| [relatorio-tests.pdf](tests/relatorio/relatorio-tests.pdf) | [GitHub Actions](https://github.com/JulianaBallin/orbit-board-equipe-01/actions) | [docs/aplicacao.md](docs/aplicacao.md) |
 
 </div>
 
@@ -58,16 +58,16 @@ Os 30 casos manuais da Entrega 1 (CT01 a CT30) têm ao menos um teste automatiza
 
 <table>
   <tr>
-    <td align="center"><img src="testes-automatizados/evidencias/capturas/UI-01_projeto_criado_na_lista.png" alt="Projeto criado na listagem" /><br /><sub>Fluxo Projetos: criação e listagem (CT01)</sub></td>
-    <td align="center"><img src="testes-automatizados/evidencias/capturas/UI-02_historico_de_status.png" alt="Histórico de status" /><br /><sub>Fluxo Tarefas: histórico de status (CT29)</sub></td>
+    <td align="center"><img src="tests/evidencias/capturas/UI-01_projeto_criado_na_lista.png" alt="Projeto criado na listagem" /><br /><sub>Fluxo Projetos: criação e listagem (CT01)</sub></td>
+    <td align="center"><img src="tests/evidencias/capturas/UI-02_historico_de_status.png" alt="Histórico de status" /><br /><sub>Fluxo Tarefas: histórico de status (CT29)</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="testes-automatizados/evidencias/capturas/UI-03_exclusao_bloqueada_por_vinculo.png" alt="Exclusão bloqueada por vínculo" /><br /><sub>Fluxo Equipe: exclusão bloqueada (CT25 a CT27)</sub></td>
-    <td align="center"><img src="testes-automatizados/evidencias/capturas/UI-04_dashboard_indicadores.png" alt="Dashboard" /><br /><sub>Dashboard conferido com a API (CT30)</sub></td>
+    <td align="center"><img src="tests/evidencias/capturas/UI-03_exclusao_bloqueada_por_vinculo.png" alt="Exclusão bloqueada por vínculo" /><br /><sub>Fluxo Equipe: exclusão bloqueada (CT25 a CT27)</sub></td>
+    <td align="center"><img src="tests/evidencias/capturas/UI-04_dashboard_indicadores.png" alt="Dashboard" /><br /><sub>Dashboard conferido com a API (CT30)</sub></td>
   </tr>
 </table>
 
-As 36 capturas geradas pela própria execução estão em [testes-automatizados/evidencias/capturas/](testes-automatizados/evidencias/capturas/). O [relatório em PDF](testes-automatizados/relatorio/relatorio-testes-automatizados.pdf) as apresenta com legenda e o resultado de cada teste.
+As 36 capturas geradas pela própria execução estão em [tests/evidencias/capturas/](tests/evidencias/capturas/). O [relatório em PDF](tests/relatorio/relatorio-tests.pdf) as apresenta com legenda e o resultado de cada teste.
 
 ---
 
@@ -83,11 +83,11 @@ As 36 capturas geradas pela própria execução estão em [testes-automatizados/
 
 ### Comandos
 
-Todos partem de `testes-automatizados/`. Não há passos manuais escondidos.
+Todos partem de `tests/`. Não há passos manuais escondidos.
 
 ```bash
 git clone https://github.com/JulianaBallin/orbit-board-equipe-01.git
-cd orbit-board-equipe-01/testes-automatizados
+cd orbit-board-equipe-01/tests
 
 make setup      # venv, dependências e Chromium do Playwright
 make up         # sobe frontend e backend com Docker (limites de recursos e logs)
@@ -98,7 +98,7 @@ make report     # relatório em PDF com as capturas
 make down       # encerra a aplicação e remove os volumes
 ```
 
-`make menu` abre o menu interativo. Sem `make`, os comandos diretos estão no [README dos testes](testes-automatizados/README.md#instalação-e-execução).
+`make menu` abre o menu interativo. Sem `make`, os comandos diretos estão no [README dos testes](tests/README.md#instalação-e-execução).
 
 ---
 
@@ -122,7 +122,7 @@ make down       # encerra a aplicação e remove os volumes
 | Tarefas | `GET` (lista e item), `POST`, `PUT`, `PATCH status`, `PATCH position`, `DELETE`, `GET history` | 200, 201, 204, 400, 404 | Estimativa de 0 a 201 horas, projeto inexistente, status inválido |
 | Equipe | `GET`, `POST`, `PUT`, `DELETE` | 200, 201, 204, 400, 404, 409 | Email duplicado, campos inválidos, vínculo com projeto e tarefa |
 
-A tabela completa, teste a teste, com resultado, está em [RASTREABILIDADE.md](testes-automatizados/RASTREABILIDADE.md). Os testes sem caso manual de origem apontam para um requisito (`NEW-01` a `NEW-15`).
+A tabela completa, teste a teste, com resultado, está em [RASTREABILIDADE.md](tests/RASTREABILIDADE.md). Os testes sem caso manual de origem apontam para um requisito (`NEW-01` a `NEW-15`).
 
 ---
 
@@ -143,13 +143,13 @@ A tabela completa, teste a teste, com resultado, está em [RASTREABILIDADE.md](t
 
 | Evidência | Arquivo |
 | --- | --- |
-| Relatório HTML da API | [relatorio-api.html](testes-automatizados/evidencias/relatorio-api.html) |
-| Relatório HTML da UI | [relatorio-ui.html](testes-automatizados/evidencias/relatorio-ui.html) |
-| JUnit XML | [junit-api.xml](testes-automatizados/evidencias/junit-api.xml) e [junit-ui.xml](testes-automatizados/evidencias/junit-ui.xml) |
-| Resultados em JSON | [resultados-api.json](testes-automatizados/evidencias/resultados-api.json) e [resultados-ui.json](testes-automatizados/evidencias/resultados-ui.json) |
-| Capturas dos passos e finais | [capturas/](testes-automatizados/evidencias/capturas/) e [capturas/finais/](testes-automatizados/evidencias/capturas/finais/) |
-| Testes de unidade e cobertura | [unitarios-frontend-cobertura.txt](testes-automatizados/evidencias/unitarios-frontend-cobertura.txt) |
-| Relatório em PDF | [relatorio-testes-automatizados.pdf](testes-automatizados/relatorio/relatorio-testes-automatizados.pdf) |
+| Relatório HTML da API | [relatorio-api.html](tests/evidencias/api/relatorio.html) |
+| Relatório HTML da UI | [relatorio-ui.html](tests/evidencias/ui/relatorio.html) |
+| JUnit XML | [junit-api.xml](tests/evidencias/junit-api.xml) e [junit-ui.xml](tests/evidencias/junit-ui.xml) |
+| Resultados em JSON | [resultados-api.json](tests/evidencias/resultados-api.json) e [resultados-ui.json](tests/evidencias/resultados-ui.json) |
+| Capturas dos passos e finais | [capturas/](tests/evidencias/capturas/) e [capturas/finais/](tests/evidencias/capturas/finais/) |
+| Testes de unidade e cobertura | [unitarios-frontend-cobertura.txt](tests/evidencias/unitarios-frontend-cobertura.txt) |
+| Relatório em PDF | [relatorio-tests.pdf](tests/relatorio/relatorio-tests.pdf) |
 
 Em cada push e pull request, o job `functional-tests` do [workflow de CI](.github/workflows/ci.yml) executa as duas suítes e publica a pasta `evidencias/` como artefato.
 
@@ -159,7 +159,7 @@ Em cada push e pull request, o job `functional-tests` do [workflow de CI](.githu
 
 | Item extra | Onde está | Evidência |
 | --- | --- | --- |
-| Testes de unidade | `frontend/src/**/*.test.js(x)` (vitest) e `backend/OrbitBoard.Api.Tests` (xUnit) | 17 arquivos e 131 testes de frontend aprovados. [Saída da execução](testes-automatizados/evidencias/unitarios-frontend-cobertura.txt) |
+| Testes de unidade | `frontend/src/**/*.test.js(x)` (vitest) e `backend/OrbitBoard.Api.Tests` (xUnit) | 17 arquivos e 131 testes de frontend aprovados. [Saída da execução](tests/evidencias/unitarios-frontend-cobertura.txt) |
 | Cobertura de código | `npm run test:coverage` em `frontend/` | 95,27% de instruções e 95,33% de linhas, acima de 70% em todos os módulos testados |
 | Mocks ou stubs | `vi.mock`, `vi.fn` e `vi.spyOn` nos testes de `frontend/src` | A API HTTP e o serviço de tema são isolados nos testes de páginas e componentes |
 | Pipeline de CI/CD | [.github/workflows/ci.yml](.github/workflows/ci.yml) | Badge de status no topo deste README. Jobs: backend, frontend, containers e functional-tests |

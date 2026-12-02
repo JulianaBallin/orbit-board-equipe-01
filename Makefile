@@ -15,6 +15,8 @@ GREEN := \033[1;32m
 YELLOW := \033[1;33m
 RESET := \033[0m
 
+-include tests/tests.mk
+
 .PHONY: menu help check-tools setup setup-env backend-restore backend-build backend-test \
 	backend-run frontend-install frontend-build frontend-test frontend-run build test \
 	up down restart status logs health compose-check audit validate report report-clean
@@ -36,6 +38,13 @@ menu:
 	@printf "$(CYAN) 10$(RESET)  Compilar o relatorio em PDF\n"
 	@printf "$(CYAN) 11$(RESET)  Executar somente o backend local\n"
 	@printf "$(CYAN) 12$(RESET)  Executar somente o frontend local\n"
+	@printf "$(CYAN) 13$(RESET)  Testes: preparar o ambiente (venv, dependencias e Chromium)\n"
+	@printf "$(CYAN) 14$(RESET)  Testes: subir a aplicacao de teste com limites de recursos\n"
+	@printf "$(CYAN) 15$(RESET)  Testes: executar unidade (backend e frontend)\n"
+	@printf "$(CYAN) 16$(RESET)  Testes: executar funcionais de API e UI\n"
+	@printf "$(CYAN) 17$(RESET)  Testes: executar todos (unidade e funcionais)\n"
+	@printf "$(CYAN) 18$(RESET)  Testes: gerar o relatorio em PDF\n"
+	@printf "$(CYAN) 19$(RESET)  Testes: encerrar a aplicacao de teste\n"
 	@printf "$(CYAN)  0$(RESET)  Sair\n"
 	@printf "$(BLUE)============================================================$(RESET)\n"
 	@read -r -p "Escolha uma opcao: " OPTION; \
@@ -52,6 +61,13 @@ menu:
 		10) $(MAKE) report ;; \
 		11) $(MAKE) backend-run ;; \
 		12) $(MAKE) frontend-run ;; \
+		13) $(MAKE) tests-setup ;; \
+		14) $(MAKE) tests-up ;; \
+		15) $(MAKE) tests-unit ;; \
+		16) $(MAKE) tests-functional ;; \
+		17) $(MAKE) tests-all ;; \
+		18) $(MAKE) tests-report ;; \
+		19) $(MAKE) tests-down ;; \
 		0) printf "Encerrado.\n" ;; \
 		*) printf "$(YELLOW)Opcao invalida.$(RESET)\n"; exit 1 ;; \
 	esac
@@ -73,6 +89,7 @@ help:
 	@printf "  make report-clean      Remove auxiliares do LaTeX\n"
 	@printf "  make backend-run       Executa a API localmente\n"
 	@printf "  make frontend-run      Executa o frontend localmente\n"
+	@printf "  make tests-help        Lista os alvos de teste (unidade e funcionais)\n"
 
 check-tools:
 	@printf "$(BLUE)Verificando ferramentas...$(RESET)\n"

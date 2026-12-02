@@ -100,32 +100,25 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: testes-automatizados/requirements.txt
+          cache-dependency-path: tests/requirements.txt
 
       - name: Install test dependencies and Chromium
-        working-directory: testes-automatizados
-        run: |
-          python -m venv .venv-orbitboard-testes
-          .venv-orbitboard-testes/bin/pip install -r requirements.txt
-          .venv-orbitboard-testes/bin/playwright install --with-deps chromium
+        run: make tests-setup
 
       - name: Start the application
-        working-directory: testes-automatizados
-        run: make up
+        run: make tests-up
 
       - name: Run API and UI suites
-        working-directory: testes-automatizados
-        run: make test-all
+        run: make tests-functional
 
       - name: Upload execution evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: functional-test-evidence
-          path: testes-automatizados/evidencias
+          path: tests/evidencias
           retention-days: 30
 
       - name: Stop the application
         if: always()
-        working-directory: testes-automatizados
-        run: make down
+        run: make tests-down
