@@ -29,6 +29,8 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo):
     """Collect outcome and traceability data for the generated matrix."""
     outcome = yield
     report = outcome.get_result()
+    if "functional/" not in item.nodeid:
+        return
     if report.when == "call" or (report.when == "setup" and report.skipped):
         trace_marker = item.get_closest_marker("trace")
         _results[item.nodeid] = {
