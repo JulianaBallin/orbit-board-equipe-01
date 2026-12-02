@@ -1,0 +1,417 @@
+% ---- complementos da Entrega Única ----
+\input{gerado/numeros.tex}
+\newcommand{\vpass}{\cellcolor{ValidGreenLight}\textcolor{ValidGreen}{\scriptsize\textbf{Aprovado}}}
+\newcommand{\vfail}{\cellcolor{InvalidRedLight}\textcolor{InvalidRed}{\scriptsize\textbf{Reprovado}}}
+\lstdefinestyle{evid}{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,
+  frame=single,rulecolor=\color{TukanoLine},backgroundcolor=\color{TukanoGray},
+  inputencoding=utf8,extendedchars=true,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1}
+% Figura com título centralizado acima, captura com borda arredondada e legenda explicativa abaixo.
+\newcommand{\figura}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    {\small\bfseries\color{TukanoBlack}#3\par}\vspace{2mm}
+    \roundedgraphic{#1}{9.2cm}{#2}\par
+    \figurelegend{#4}
+  \end{figure}%
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% =============================== CAPA ===============================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[TukanoCreamDark] (current page.north west) rectangle ([yshift=-7.1cm]current page.north east);
+  \fill[TukanoOrange] ([yshift=-7.1cm]current page.north west) rectangle ([yshift=-7.32cm]current page.north east);
+  \fill[TukanoRed] ([yshift=-7.32cm]current page.north west) rectangle ([yshift=-7.42cm]current page.north east);
+  \node[anchor=center] at ([xshift=-4.9cm,yshift=-3.35cm]current page.north)
+    {\includegraphics[width=57mm,keepaspectratio]{uea-orange-transparent.png}};
+  \node[anchor=center] at ([xshift=4.9cm,yshift=-3.35cm]current page.north)
+    {\includegraphics[width=40.5mm,keepaspectratio]{tukano-transparent.png}};
+  \fill[TukanoYellow] ([xshift=-1.9cm]current page.south east) rectangle (current page.south east);
+  \draw[TukanoOrange,line width=2.2pt] ([xshift=1.3cm,yshift=1.5cm]current page.south west) -- ([xshift=-2.5cm,yshift=1.5cm]current page.south east);
+\end{tikzpicture}
+
+\begin{center}
+\vspace*{44mm}
+{\fontsize{12.5}{16}\selectfont\bfseries\color{TukanoBlack}UNIVERSIDADE DO ESTADO DO AMAZONAS\par}
+\vspace{1mm}
+{\fontsize{10.5}{13}\selectfont\color{TukanoGrayDark}Escola Superior de Tecnologia\par}
+\vfill
+{\fontsize{30}{35}\selectfont\bfseries\textcolor{TukanoBlack}{EQUIPE }\textcolor{TukanoOrange}{TUKANO}\par}
+\vspace{2mm}
+\begin{tikzpicture}
+  \fill[TukanoYellow] (-5.2,0) rectangle (-2.5,0.10);
+  \fill[TukanoOrange] (-2.3,0) rectangle (2.3,0.10);
+  \fill[TukanoRed] (2.5,0) rectangle (5.2,0.10);
+  \fill[TukanoOrange] (-3.6,-0.12) rectangle (3.6,-0.18);
+\end{tikzpicture}\par
+\vspace{8mm}
+{\fontsize{21}{26}\selectfont\bfseries\color{TukanoBlack}Suíte de Testes Funcionais\par Automatizados de UI e API\par}
+\vspace{5mm}
+{\large\bfseries\color{TukanoOrangeDark}OrbitBoard | Entrega Única\par}
+\vspace{10mm}
+\includegraphics[width=68mm,keepaspectratio]{orbitboard-logo-transparent.png}
+\vspace{7mm}
+{\normalsize\color{TukanoGrayDark}Playwright, pytest e requests\par}
+\vfill
+{\normalsize\color{TukanoText}Manaus, Amazonas\par}
+\vspace{1.5mm}
+{\normalsize\bfseries\color{TukanoBlack}2026\par}
+\end{center}
+\end{titlepage}
+
+% ============================ IDENTIFICAÇÃO ============================
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{8mm}
+\begin{center}
+  \makebox[\textwidth][c]{%
+    \includegraphics[height=30mm,keepaspectratio]{uea-orange-transparent.png}\hfill
+    \includegraphics[height=25mm,keepaspectratio]{tukano-transparent.png}\hfill
+    \includegraphics[height=32mm,keepaspectratio]{orbitboard-logo-transparent.png}%
+  }
+  \vspace{7mm}
+  {\Large\bfseries\color{TukanoBlack}Informações da Entrega\par}
+  \vspace{3mm}
+  {\color{TukanoOrange}\rule{0.68\textwidth}{1.3pt}}
+\end{center}
+\vspace{11mm}
+\begingroup
+\arrayrulecolor{TukanoLine}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{4.7cm} X}
+Instituição & Universidade do Estado do Amazonas \\ \hline
+Unidade & Escola Superior de Tecnologia \\ \hline
+Curso & Engenharia de Computação, turma ECP08\_T01 2026/02 \\ \hline
+Disciplina & ESTCMP069, Tópicos Especiais em Computação II: Verificação, Validação e Testes \\ \hline
+Professor & Jonathas Silva dos Santos \\ \hline
+Sistema testado & OrbitBoard (React 18 e ASP.NET Core 8) \\ \hline
+Documento & Relatório da suíte de testes funcionais automatizados \\ \hline
+Equipe & Tukano \\ \hline
+Prazo & 9 de dezembro de 2026 \\ \hline
+Base de código & Branch \texttt{main}, a partir do commit \texttt{251a0a6}
+\end{tabularx}
+\endgroup
+\vspace{10mm}
+\begin{tcolorbox}[colback=TukanoBlack,colframe=TukanoBlack,arc=2mm,boxrule=0pt,left=7mm,right=7mm,top=5mm,bottom=5mm]
+{\large\bfseries\color{TukanoYellow}Integrantes da Equipe Tukano}\par
+\vspace{4mm}
+\color{white}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{} C{8mm} X @{} }
+01 & Ana Beatriz Maciel Nunes \\
+02 & Fernando Luiz da Silva Freire \\
+03 & Juliana Ballin Lima \\
+04 & Marcelo Heitor de Almeida Lira
+\end{tabularx}
+\end{tcolorbox}
+\vfill
+\begin{center}
+{\small\color{TukanoGrayDark}Documento preparado para a Entrega Única do semestre 2026/02.}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% =============================== 1 ===============================
+\section{Resumo executivo}
+
+Este relatório documenta a suíte de testes funcionais automatizados do OrbitBoard, construída sobre os 30 casos manuais da Entrega 1. A suíte cobre a interface com Playwright e a API com pytest e requests. Todos os testes foram executados contra a aplicação real, em contêineres Docker, e todos foram aprovados.
+
+\begin{successbox}
+\textbf{Resultado da última execução:} \ApiPassed{} de \ApiTotal{} testes de API e \UiPassed{} de \UiTotal{} testes de UI aprovados. Os 30 casos manuais (CT01 a CT30) possuem ao menos um teste automatizado. A suíte inteira executa em cerca de 8 segundos.
+\end{successbox}
+
+\begin{table}[H]
+\centering
+\caption{Indicadores da entrega}
+\begingroup\arrayrulecolor{TukanoLine}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{5.6cm} X}
+Fluxos críticos de UI & 4 fluxos (exigência: 3): Projetos, Tarefas, Equipe e Dashboard \\ \hline
+Operações de API cobertas & 19 de 19 operações HTTP, incluindo \textit{health check} (exigência: 5) \\ \hline
+Cenários negativos & \ApiNeg{} na API e \UiNeg{} na UI, mais os limites inferior e superior parametrizados \\ \hline
+Rastreabilidade & 30 de 30 casos manuais e 15 requisitos novos \\ \hline
+Evidências & Relatórios HTML, JUnit XML, JSON, 36 capturas de tela e este PDF \\ \hline
+Extras & Testes de unidade, cobertura de código, mocks e CI/CD com \textit{badge}
+\end{tabularx}
+\endgroup
+\end{table}
+
+% =============================== 2 ===============================
+\section{Sistema sob teste e ambiente}
+
+O OrbitBoard é uma aplicação web de gestão de projetos, tarefas e integrantes de equipe. O frontend React 18, servido por Nginx, consome uma API REST em ASP.NET Core 8 com dados em memória. Não há autenticação, por isso os fluxos críticos escolhidos são os que concentram as regras de negócio: portfólio de projetos, ciclo de vida de tarefas, gestão da equipe e consolidação de indicadores.
+
+\begin{table}[H]
+\centering
+\caption{Ambiente de execução}
+\begingroup\arrayrulecolor{TukanoLine}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{5.2cm} X}
+Sistema operacional & Ubuntu 24.04 (Linux 7.0) \\ \hline
+Aplicação alvo & Docker Compose: frontend em \texttt{localhost:5173} e API em \texttt{localhost:5200} \\ \hline
+Limites do ambiente & Backend 512 MB e 1 CPU, frontend 128 MB e 0,5 CPU, \texttt{restart: "no"}, logs com 5 MB e 2 arquivos \\ \hline
+Linguagem das suítes & Python 3.12 \\ \hline
+UI & pytest 8, pytest-playwright e Chromium \\ \hline
+API & pytest 8, requests e jsonschema \\ \hline
+Relatórios & pytest-html, JUnit XML e JSON próprio \\ \hline
+Paralelismo & pytest-xdist (a suíte passa com dois processos)
+\end{tabularx}
+\endgroup
+\end{table}
+
+% =============================== 3 ===============================
+\section{Arquitetura da automação}
+
+A automação separa a camada de dados de teste da camada de verificação. A fábrica de dados cria projetos, tarefas e integrantes pela API, com nomes únicos, e remove tudo ao final. Os testes de UI usam o navegador somente para o comportamento que está sendo verificado e usam a API para preparar o estado. Dessa forma cada teste é independente e pode rodar em qualquer ordem.
+
+\begin{figure}[H]
+\centering
+{\small\bfseries\color{TukanoBlack}Arquitetura da suíte de testes automatizados\par}\vspace{3mm}
+\begin{tikzpicture}[
+  box/.style={draw=TukanoOrange,fill=TukanoCream,rounded corners=2mm,minimum height=11mm,minimum width=34mm,align=center,font=\small},
+  dark/.style={draw=TukanoBlack,fill=TukanoBlack,text=white,rounded corners=2mm,minimum height=11mm,minimum width=34mm,align=center,font=\small\bfseries},
+  arrow/.style={-{Stealth[length=2.2mm]},line width=0.9pt,color=TukanoBlackSoft}]
+  \node[dark] (pytest) at (0,0) {pytest};
+  \node[box] (rep) at (6.2,0) {Evidências\\HTML, XML, JSON\\e capturas};
+  \node[box] (ui) at (-5.4,-3) {Suíte de UI\\Playwright};
+  \node[box] (fab) at (0,-3) {Fábrica de dados\\\texttt{workspace}};
+  \node[box] (api) at (5.4,-3) {Suíte de API\\requests};
+  \node[box] (front) at (-5.4,-6) {Frontend\\React e Nginx};
+  \node[box] (back) at (5.4,-6) {Backend\\ASP.NET Core};
+  \draw[arrow] (pytest.east) -- (rep.west);
+  \draw[arrow] (pytest.south) -- ($(pytest.south)+(0,-0.8)$) -| (ui.north);
+  \draw[arrow] (pytest.south) -- ($(pytest.south)+(0,-0.8)$) -| (api.north);
+  \draw[arrow] (ui.east) -- node[above,font=\scriptsize]{usa} (fab.west);
+  \draw[arrow] (api.west) -- node[above,font=\scriptsize]{usa} (fab.east);
+  \draw[arrow] (ui.south) -- (front.north);
+  \draw[arrow] (api.south) -- (back.north);
+  \draw[arrow] (front.east) -- node[above,font=\scriptsize]{HTTP e JSON} (back.west);
+\end{tikzpicture}
+\par\figurelegend{Os testes de UI e de API usam a mesma fábrica de dados. O pytest consolida os resultados e gera as evidências. A fábrica prepara e limpa os dados diretamente na API.}
+\end{figure}
+
+\subsection{Estrutura do repositório}
+
+\begin{lstlisting}[style=evid]
+testes-automatizados/
+  api/          testes de API (projetos, tarefas, equipe, dashboard e saude)
+  ui/           testes de UI (projetos, tarefas, equipe e dashboard)
+  support/      cliente HTTP e fabrica de dados com limpeza
+  scripts/      gerador da matriz de rastreabilidade e das tabelas do relatorio
+  relatorio/    este relatorio em LaTeX e PDF
+  evidencias/   relatorios HTML, JUnit XML, JSON e capturas de tela
+  Makefile      make menu
+\end{lstlisting}
+
+\subsection{Como executar}
+
+\begin{lstlisting}[style=evid]
+cd testes-automatizados
+make setup      # venv, dependencias e Chromium
+make up         # sobe a aplicacao com limites de recursos e logs
+make test-api   # suite de API
+make test-ui    # suite de UI
+make test-all   # as duas suites e a matriz de rastreabilidade
+make down       # encerra e remove volumes
+\end{lstlisting}
+
+% =============================== 4 ===============================
+\section{Estratégia e qualidade dos testes}
+
+\begin{table}[H]
+\centering
+\caption{Práticas de qualidade aplicadas}
+\begingroup\arrayrulecolor{TukanoLine}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{4.2cm} X}
+Independência & Cada teste cria os próprios dados e os remove. Não há ordem de execução implícita \\ \hline
+Sem esperas fixas & Somente asserções com espera automática (\texttt{expect}) e \texttt{expect\_response}. Não há \texttt{sleep} \\ \hline
+Seletores estáveis & Papéis ARIA, rótulos de formulário e textos visíveis. Nenhum seletor por posição \\ \hline
+Asserções ricas & Verificam status, corpo, cabeçalho \texttt{Location}, estado persistido e mensagem exibida ao usuário \\ \hline
+Cenários negativos & Duplicidade, limites, vínculos, inexistência, campos inválidos e ação bloqueada \\ \hline
+Valor limite & Parametrização de nome de projeto (2, 3, 4, 79, 80 e 81) e de estimativa (0, 1, 2, 199, 200 e 201) \\ \hline
+Evidência automática & Captura de tela dos passos relevantes e ao final de cada teste de UI
+\end{tabularx}
+\endgroup
+\end{table}
+
+% =============================== 5 ===============================
+\section{Suíte de API}
+
+A suíte de API contém \ApiTotal{} testes e cobre as 19 operações do contrato: \textit{health check}, dashboard, 5 operações de projetos, 8 de tarefas e 4 de integrantes. Cada teste verifica o código HTTP e o corpo da resposta. Os cenários de erro conferem também o \texttt{detail} retornado pelo \textit{middleware} de exceções.
+
+\begin{table}[H]
+\centering
+\caption{Operações da API e testes que as exercitam}
+\begingroup\arrayrulecolor{TukanoLine}\small
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{4.6cm} >{\RaggedRight\arraybackslash}p{3.1cm} X}
+\rowcolor{TukanoBlack}\tablehead{Operação} & \tablehead{Códigos verificados} & \tablehead{Cenário de erro} \\
+\texttt{GET /health} & 200 & - \\ \hline
+\texttt{GET /api/dashboard} & 200 & - \\ \hline
+\texttt{GET /api/projects}, \texttt{GET /{id}} & 200, 404 & Projeto inexistente \\ \hline
+\texttt{POST /api/projects} & 201, 400, 409 & Nome duplicado, limites, prazo inválido, responsável inexistente \\ \hline
+\texttt{PUT /api/projects/\{id\}} & 200 & - \\ \hline
+\texttt{DELETE /api/projects/\{id\}} & 204, 404, 409 & Tarefa pendente, projeto inexistente \\ \hline
+\texttt{GET /api/tasks}, \texttt{GET /\{id\}} & 200, 404 & Filtros sem resultado, tarefa inexistente \\ \hline
+\texttt{POST /api/tasks} & 201, 400, 404 & Estimativa fora do limite, projeto inexistente \\ \hline
+\texttt{PUT}, \texttt{DELETE /api/tasks/\{id\}} & 200, 204 & - \\ \hline
+\texttt{PATCH /api/tasks/\{id\}/status} & 200, 400 & Status inválido \\ \hline
+\texttt{PATCH /api/tasks/\{id\}/position} & 200 & - \\ \hline
+\texttt{GET /api/tasks/\{id\}/history} & 200 & - \\ \hline
+\texttt{GET}, \texttt{POST /api/team-members} & 200, 201, 400, 409 & Email duplicado, campos inválidos \\ \hline
+\texttt{PUT /api/team-members/\{id\}} & 200 & - \\ \hline
+\texttt{DELETE /api/team-members/\{id\}} & 204, 404, 409 & Vínculo com projeto e tarefa, inexistente
+\end{tabularx}
+\endgroup
+\end{table}
+
+\subsection{Resultado por teste}
+{\small
+\input{gerado/tabela-api.tex}
+}
+
+% =============================== 6 ===============================
+\section{Suíte de UI}
+
+A suíte de UI contém \UiTotal{} testes em 4 fluxos. Os testes rodam em Chromium com resolução de 1440 por 900 pixels e localidade \texttt{pt-BR}. As capturas abaixo foram geradas automaticamente pela própria execução.
+
+\subsection{Fluxo 1: Projetos}
+
+Verifica criação com responsável, recusa de nome duplicado ignorando caixa, bloqueio de exclusão com tarefa pendente e exclusão com confirmação.
+
+\figura{UI-01_projeto_formulario_preenchido.png}{Formulário de novo projeto preenchido (CT01)}{Formulário preenchido pelo teste antes do envio. O responsável é um integrante criado para o teste.}
+\figura{UI-01_projeto_criado_na_lista.png}{Projeto criado exibido na listagem (CT01)}{O teste confirma o status 201 da API, o redirecionamento para a listagem, o responsável e o contador de tarefas concluídas.}
+\figura{UI-01_projeto_duplicado_erro.png}{Mensagem de nome de projeto duplicado (CT02)}{O nome foi enviado em maiúsculas. A API responde 409 e a interface exibe a mensagem sem sair do formulário.}
+\figura{UI-01_exclusao_bloqueada_projeto_pendente.png}{Exclusão bloqueada com tarefa pendente (CT21)}{O botão Excluir fica desabilitado e informa o motivo em sua dica. O teste verifica o estado e o atributo de título.}
+\figura{UI-01_confirmacao_exclusao_projeto.png}{Confirmação de exclusão de projeto (CT23)}{Diálogo de confirmação com o nome do projeto. A exclusão só ocorre após confirmar.}
+
+\subsection{Fluxo 2: Tarefas}
+
+Verifica criação em Backlog sem responsável, mudança de status, registro no histórico, arraste entre colunas, filtros combinados, estado vazio e exclusão com cancelamento.
+
+\figura{UI-02_tarefa_criada_no_quadro.png}{Tarefa criada no quadro (CT03)}{A tarefa aparece na coluna Backlog, sem responsável e com 6 horas estimadas.}
+\figura{UI-02_historico_de_status.png}{Histórico de status após mudança (CT29)}{O histórico registra a criação e a transição de Backlog para Em andamento, sem duplicar eventos.}
+\figura{UI-02_cartao_arrastado_para_revisao.png}{Cartão arrastado para outra coluna}{O teste simula o ponteiro, aguarda o PATCH de posição e confirma status Review na resposta e na coluna.}
+\figura{UI-02_filtro_projeto_e_prioridade.png}{Filtros por projeto e prioridade (CT05)}{Somente a tarefa que atende aos dois filtros permanece visível.}
+\figura{UI-02_filtro_sem_resultados.png}{Combinação de filtros sem resultado (CT06)}{Com o status Concluída, nenhuma tarefa corresponde e as colunas exibem o estado vazio.}
+
+\subsection{Fluxo 3: Equipe}
+
+Verifica cadastro com iniciais geradas, recusa de email repetido, bloqueio de exclusão por vínculo e exclusão de integrante sem vínculos.
+
+\figura{UI-03_colaborador_cadastrado.png}{Integrante cadastrado com iniciais geradas (CT07)}{O avatar exibe RV, derivado do primeiro e do último nome.}
+\figura{UI-03_email_duplicado_erro.png}{Mensagem de email duplicado (CT08)}{O email foi enviado em maiúsculas. A API responde 409 e a interface exibe a mensagem recebida.}
+\figura{UI-03_exclusao_bloqueada_por_vinculo.png}{Exclusão bloqueada por vínculo (CT25 a CT27)}{O integrante é responsável por um projeto e está atribuído a uma tarefa. A mensagem informa as quantidades.}
+\figura{UI-03_colaborador_excluido.png}{Integrante sem vínculos excluído (CT28)}{Após a confirmação, a mensagem de sucesso aparece e o cartão desaparece da lista.}
+
+\subsection{Fluxo 4: Dashboard e tema}
+
+\figura{UI-04_dashboard_indicadores.png}{Indicadores do dashboard conferidos com a API (CT30)}{Os quatro indicadores exibidos são comparados aos valores retornados por \texttt{GET /api/dashboard}.}
+\figura{UI-04_tema_escuro.png}{Tema escuro persistido}{A preferência é salva no navegador e permanece após recarregar a página.}
+
+\subsection{Resultado por teste}
+{\small
+\input{gerado/tabela-ui.tex}
+}
+
+% =============================== 7 ===============================
+\section{Rastreabilidade}
+
+Cada teste declara em um marcador \texttt{trace} os casos manuais ou requisitos que implementa. A matriz é gerada a partir dos marcadores e do resultado da execução, o que impede divergência entre código e documentação. A versão em Markdown está em \texttt{RASTREABILIDADE.md}.
+
+\subsection{Casos manuais da Entrega 1}
+{\small
+\input{gerado/tabela-casos.tex}
+}
+
+\subsection{Testes sem caso manual de origem}
+
+Os testes abaixo cobrem regras do contrato da API e da interface que a Entrega 1 não previa. Eles apontam para o requisito correspondente.
+{\small
+\input{gerado/tabela-novos.tex}
+}
+
+% =============================== 8 ===============================
+\section{Evidências de execução}
+
+\begin{table}[H]
+\centering
+\caption{Artefatos de evidência}
+\begingroup\arrayrulecolor{TukanoLine}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{5.2cm} X}
+Relatório HTML da API & \texttt{evidencias/relatorio-api.html} \\ \hline
+Relatório HTML da UI & \texttt{evidencias/relatorio-ui.html} \\ \hline
+JUnit XML & \texttt{evidencias/junit-api.xml} e \texttt{evidencias/junit-ui.xml} \\ \hline
+Resultados em JSON & \texttt{evidencias/resultados-api.json} e \texttt{evidencias/resultados-ui.json} \\ \hline
+Capturas de tela & \texttt{evidencias/capturas/} (passos) e \texttt{evidencias/capturas/finais/} (final de cada teste) \\ \hline
+Testes de unidade e cobertura & \texttt{evidencias/unitarios-frontend-cobertura.txt} \\ \hline
+Pipeline & Job \texttt{functional-tests} em \texttt{.github/workflows/ci.yml}, com publicação dos artefatos
+\end{tabularx}
+\endgroup
+\end{table}
+
+\subsection{Resumo da execução}
+
+\begin{lstlisting}[style=evid]
+API: 44 passed        UI: 15 passed (Chromium)
+Execucao em paralelo (pytest -n 2): 59 passed em 5,13 s
+Repeticao: tres execucoes consecutivas sem falha
+\end{lstlisting}
+
+\subsection{Saúde do computador durante o teste}
+
+\begin{table}[H]
+\centering
+\caption{Medições antes, durante e depois da execução}
+\begingroup\arrayrulecolor{TukanoLine}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{3.6cm} X X X}
+\rowcolor{TukanoBlack}\tablehead{Medida} & \tablehead{Antes} & \tablehead{Durante} & \tablehead{Depois} \\
+Disco livre & 182 GB (39\% usado) & 179 GB (40\% usado) & 179 GB (40\% usado) \\ \hline
+Logs do sistema & 1,1 GB & 1,1 GB & 1,1 GB \\ \hline
+Contêineres do teste & 0 & 2 (54 MB e 10 MB de memória) & 0
+\end{tabularx}
+\endgroup
+\end{table}
+
+% =============================== 9 ===============================
+\section{Pontos extras}
+
+\begin{table}[H]
+\centering
+\caption{Itens extras entregues e evidências}
+\begingroup\arrayrulecolor{TukanoLine}
+\begin{tabularx}{\textwidth}{>{\columncolor{TukanoCream}\bfseries\RaggedRight\arraybackslash}p{3.6cm} X}
+Testes de unidade & 131 testes em 17 arquivos (vitest) e testes xUnit em \texttt{backend/OrbitBoard.Api.Tests}, cobrindo páginas, componentes, serviços, utilitários e o cliente HTTP \\ \hline
+Cobertura de código & 95,27\% de instruções, 86,96\% de ramos e 95,33\% de linhas no frontend. Todos os módulos testados ficam acima de 70\% \\ \hline
+Mocks e stubs & \texttt{vi.mock}, \texttt{vi.fn} e \texttt{vi.spyOn} isolam a API HTTP e o serviço de tema nos testes de páginas e componentes \\ \hline
+CI/CD & GitHub Actions com os jobs backend, frontend, containers e \texttt{functional-tests}, executados a cada push e pull request, com \textit{badge} no README
+\end{tabularx}
+\endgroup
+\end{table}
+
+\begin{warningbox}
+\textbf{Itens não entregues:} TDD (não há histórico red-green-refactor), mutation testing e relatório de qualidade. Eles não constam na seção Extras do README.
+\end{warningbox}
+
+% =============================== 10 ===============================
+\section{Limitações e riscos}
+
+\begin{itemize}
+  \item Os dados da aplicação ficam em memória. Os testes não assumem estado inicial exato e comparam sempre com valores lidos da própria API.
+  \item A suíte executa em Chromium. Firefox e WebKit podem ser habilitados com o parâmetro \texttt{--browser}.
+  \item O teste de arraste depende de eventos de ponteiro. Ele usa a espera pela resposta do PATCH, sem pausas fixas.
+  \item Os testes de unidade do backend (xUnit) dependem do runtime .NET 8, executado no job de CI. Nesta máquina o runtime não está instalado, por isso a evidência local de unidade e cobertura é a do frontend.
+\end{itemize}
+
+% =============================== 11 ===============================
+\section{Conclusão}
+
+A suíte atende e excede a parte obrigatória: 4 fluxos de UI e 19 operações de API, com verificação de status, corpo e cenários de erro, rastreabilidade completa dos 30 casos manuais, README reproduzível e evidências geradas pela ferramenta. A independência dos testes e a ausência de esperas fixas tornam o resultado reproduzível, e o job de CI repete a execução a cada alteração.
+
+\end{document}

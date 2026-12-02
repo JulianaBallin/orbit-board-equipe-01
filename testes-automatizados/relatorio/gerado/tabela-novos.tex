@@ -1,0 +1,19 @@
+\begin{longtable}{@{}p{1.5cm}p{6.2cm}p{7.2cm}@{}}
+\rowcolor{TukanoBlack}\tablehead{ID} & \tablehead{Requisito} & \tablehead{Teste automatizado} \\
+\endhead
+\textbf{NEW-01} & Prazo do projeto anterior ao início é rejeitado (RF01) & \texttt{\scriptsize API: test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}due\_\allowbreak{}date\_\allowbreak{}before\_\allowbreak{}start\_\allowbreak{}returns\_\allowbreak{}400} \\
+\textbf{NEW-02} & Projeto com responsável inexistente é rejeitado (RF01) & \texttt{\scriptsize API: test\_\allowbreak{}create\_\allowbreak{}project\_\allowbreak{}with\_\allowbreak{}unknown\_\allowbreak{}owner\_\allowbreak{}returns\_\allowbreak{}400} \\
+\textbf{NEW-03} & Listagem de projetos retorna a carga inicial (RF01) & \texttt{\scriptsize API: test\_\allowbreak{}list\_\allowbreak{}projects\_\allowbreak{}returns\_\allowbreak{}array\_\allowbreak{}with\_\allowbreak{}seed\_\allowbreak{}data} \\
+\textbf{NEW-04} & Atualização de projeto (PUT) altera os campos (RF01) & \texttt{\scriptsize API: test\_\allowbreak{}update\_\allowbreak{}project\_\allowbreak{}changes\_\allowbreak{}fields} \\
+\textbf{NEW-05} & Busca textual de tarefas ignora caixa (RF07) & \texttt{\scriptsize API: test\_\allowbreak{}search\_\allowbreak{}filter\_\allowbreak{}is\_\allowbreak{}case\_\allowbreak{}insensitive} \\
+\textbf{NEW-06} & Atualização de tarefa (PUT) altera os campos (RF05) & \texttt{\scriptsize API: test\_\allowbreak{}update\_\allowbreak{}task\_\allowbreak{}changes\_\allowbreak{}fields} \\
+\textbf{NEW-07} & Status de tarefa inválido é rejeitado (RF06) & \texttt{\scriptsize API: test\_\allowbreak{}status\_\allowbreak{}change\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}value\_\allowbreak{}returns\_\allowbreak{}400} \\
+\textbf{NEW-08} & Mover tarefa de coluna e posição (PATCH position) (RF06) & \texttt{\scriptsize API: test\_\allowbreak{}move\_\allowbreak{}task\_\allowbreak{}updates\_\allowbreak{}column\_\allowbreak{}and\_\allowbreak{}position} \\
+\textbf{NEW-09} & Consulta de tarefa inexistente retorna 404 (RF09) & \texttt{\scriptsize API: test\_\allowbreak{}get\_\allowbreak{}unknown\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}404} \\
+\textbf{NEW-10} & Exclusão de tarefa com confirmação (RF05) & \texttt{\scriptsize API: test\_\allowbreak{}delete\_\allowbreak{}task\_\allowbreak{}returns\_\allowbreak{}204\_\allowbreak{}and\_\allowbreak{}removes\_\allowbreak{}resource} \\
+\textbf{NEW-11} & Integrante com campo inválido é rejeitado (RF03) & \texttt{\scriptsize API: test\_\allowbreak{}create\_\allowbreak{}member\_\allowbreak{}with\_\allowbreak{}invalid\_\allowbreak{}field\_\allowbreak{}returns\_\allowbreak{}400[email-sem-arroba]} \\
+\textbf{NEW-12} & Atualização de integrante preserva o próprio email (RF03) & \texttt{\scriptsize API: test\_\allowbreak{}update\_\allowbreak{}member\_\allowbreak{}keeps\_\allowbreak{}own\_\allowbreak{}email\_\allowbreak{}and\_\allowbreak{}recalculates\_\allowbreak{}initials} \\
+\textbf{NEW-13} & Exclusão de integrante inexistente retorna 404 (RF04) & \texttt{\scriptsize API: test\_\allowbreak{}delete\_\allowbreak{}unknown\_\allowbreak{}member\_\allowbreak{}returns\_\allowbreak{}404} \\
+\textbf{NEW-14} & Health check informa serviço saudável (RF09) & \texttt{\scriptsize API: test\_\allowbreak{}health\_\allowbreak{}check\_\allowbreak{}reports\_\allowbreak{}healthy} \\
+\textbf{NEW-15} & Tema escuro persiste após recarregar (RF08) & \texttt{\scriptsize UI: test\_\allowbreak{}theme\_\allowbreak{}toggle\_\allowbreak{}persists\_\allowbreak{}after\_\allowbreak{}reload} \\
+\end{longtable}

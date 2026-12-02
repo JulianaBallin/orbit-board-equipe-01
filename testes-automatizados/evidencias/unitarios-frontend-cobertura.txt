@@ -1,0 +1,43 @@
+
+ RUN  v4.1.10 /home/julianalima/Documentos/uea/topicos-especiais-computacao/entrega-2/orbit-board-equipe-01/frontend
+      Coverage enabled with v8
+
+
+ Test Files  17 passed (17)
+      Tests  131 passed (131)
+   Start at  20:33:47
+   Duration  4.90s (transform 1.62s, setup 2.17s, import 7.46s, tests 17.49s, environment 13.36s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   95.27 |    86.96 |      92 |   95.33 |                   
+ src/api           |     100 |    95.65 |     100 |     100 |                   
+  client.js        |     100 |    95.65 |     100 |     100 | 19                
+ src/components    |   94.08 |    85.41 |   92.42 |   93.71 |                   
+  ...irmDialog.jsx |     100 |    85.71 |     100 |     100 | 22                
+  ProjectForm.jsx  |     100 |    85.71 |     100 |     100 | 22-26             
+  TaskForm.jsx     |     100 |    72.72 |     100 |     100 | 25-50             
+  ...toryModal.jsx |     100 |    92.59 |     100 |     100 | 37,105            
+  TaskTable.jsx    |   83.33 |    78.26 |   72.22 |   83.05 | ...83-184,222,237 
+ src/pages         |   94.66 |    88.88 |   88.29 |      95 |                   
+  ...boardPage.jsx |     100 |       80 |     100 |     100 | 52-75             
+  ...tFormPage.jsx |   97.77 |      100 |   83.33 |   97.67 | 104               
+  ProjectsPage.jsx |   80.95 |    66.66 |   69.23 |      80 | ...9,63-68,93,138 
+  TaskFormPage.jsx |   97.87 |      100 |   83.33 |   97.77 | 108               
+  TasksPage.jsx    |    96.5 |    90.47 |   93.61 |    97.6 | 236,262,323       
+  ...rFormPage.jsx |   97.91 |       90 |     100 |   97.67 | 49                
+  TeamPage.jsx     |   87.87 |    92.85 |      80 |      90 | 20,51-56          
+ src/services      |     100 |    88.23 |     100 |     100 |                   
+  themeService.js  |     100 |    88.23 |     100 |     100 | 24                
+ src/utils         |     100 |    71.42 |     100 |     100 |                   
+  labels.js        |     100 |       50 |     100 |     100 | 1-36              
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 95.27% ( 605/635 )
+Branches     : 86.96% ( 327/376 )
+Functions    : 92% ( 184/200 )
+Lines        : 95.33% ( 552/579 )
+================================================================================

@@ -1,0 +1,603 @@
+[
+  {
+    "id": "api/test_projects_api.py::test_create_project_returns_201_and_persists",
+    "name": "test_create_project_returns_201_and_persists",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.004,
+    "trace": [
+      "CT01",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_create_project_with_duplicate_name_ignoring_case_returns_409",
+    "name": "test_create_project_with_duplicate_name_ignoring_case_returns_409",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.008,
+    "trace": [
+      "CT02",
+      "RF01",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_projects_api.py::test_project_name_length_boundaries[2-400]",
+    "name": "test_project_name_length_boundaries[2-400]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "CT09",
+      "CT10",
+      "CT11",
+      "CT12",
+      "CT13",
+      "CT14",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_project_name_length_boundaries[3-201]",
+    "name": "test_project_name_length_boundaries[3-201]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT09",
+      "CT10",
+      "CT11",
+      "CT12",
+      "CT13",
+      "CT14",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_project_name_length_boundaries[4-201]",
+    "name": "test_project_name_length_boundaries[4-201]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.004,
+    "trace": [
+      "CT09",
+      "CT10",
+      "CT11",
+      "CT12",
+      "CT13",
+      "CT14",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_project_name_length_boundaries[79-201]",
+    "name": "test_project_name_length_boundaries[79-201]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "CT09",
+      "CT10",
+      "CT11",
+      "CT12",
+      "CT13",
+      "CT14",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_project_name_length_boundaries[80-201]",
+    "name": "test_project_name_length_boundaries[80-201]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "CT09",
+      "CT10",
+      "CT11",
+      "CT12",
+      "CT13",
+      "CT14",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_project_name_length_boundaries[81-400]",
+    "name": "test_project_name_length_boundaries[81-400]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT09",
+      "CT10",
+      "CT11",
+      "CT12",
+      "CT13",
+      "CT14",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_create_project_with_due_date_before_start_returns_400",
+    "name": "test_create_project_with_due_date_before_start_returns_400",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "NEW-01",
+      "RF01"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_projects_api.py::test_create_project_with_unknown_owner_returns_400",
+    "name": "test_create_project_with_unknown_owner_returns_400",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-02",
+      "RF01"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_projects_api.py::test_list_projects_returns_array_with_seed_data",
+    "name": "test_list_projects_returns_array_with_seed_data",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-03",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_update_project_changes_fields",
+    "name": "test_update_project_changes_fields",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "NEW-04",
+      "RF01"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_delete_project_with_pending_task_returns_409_and_keeps_data",
+    "name": "test_delete_project_with_pending_task_returns_409_and_keeps_data",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "CT21",
+      "RF02"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_projects_api.py::test_delete_project_with_only_done_tasks_removes_tasks_in_cascade",
+    "name": "test_delete_project_with_only_done_tasks_removes_tasks_in_cascade",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "CT22",
+      "RF02",
+      "RF06"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_delete_project_without_tasks_returns_204",
+    "name": "test_delete_project_without_tasks_returns_204",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT23",
+      "RF02"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_projects_api.py::test_delete_unknown_project_returns_404",
+    "name": "test_delete_unknown_project_returns_404",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "CT24",
+      "RF02",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_tasks_api.py::test_create_task_without_due_date_and_assignee",
+    "name": "test_create_task_without_due_date_and_assignee",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT03",
+      "RF05",
+      "RF06"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_create_task_for_unknown_project_is_rejected",
+    "name": "test_create_task_for_unknown_project_is_rejected",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "CT04",
+      "RF05",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_tasks_api.py::test_task_estimated_hours_boundaries[0h-400h]",
+    "name": "test_task_estimated_hours_boundaries[0h-400h]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "CT15",
+      "CT16",
+      "CT17",
+      "CT18",
+      "CT19",
+      "CT20",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_task_estimated_hours_boundaries[1h-201h]",
+    "name": "test_task_estimated_hours_boundaries[1h-201h]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "CT15",
+      "CT16",
+      "CT17",
+      "CT18",
+      "CT19",
+      "CT20",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_task_estimated_hours_boundaries[2h-201h]",
+    "name": "test_task_estimated_hours_boundaries[2h-201h]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT15",
+      "CT16",
+      "CT17",
+      "CT18",
+      "CT19",
+      "CT20",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_task_estimated_hours_boundaries[199h-201h]",
+    "name": "test_task_estimated_hours_boundaries[199h-201h]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT15",
+      "CT16",
+      "CT17",
+      "CT18",
+      "CT19",
+      "CT20",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_task_estimated_hours_boundaries[200h-201h]",
+    "name": "test_task_estimated_hours_boundaries[200h-201h]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT15",
+      "CT16",
+      "CT17",
+      "CT18",
+      "CT19",
+      "CT20",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_task_estimated_hours_boundaries[201h-400h]",
+    "name": "test_task_estimated_hours_boundaries[201h-400h]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT15",
+      "CT16",
+      "CT17",
+      "CT18",
+      "CT19",
+      "CT20",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_filters_return_the_intersection",
+    "name": "test_filters_return_the_intersection",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.007,
+    "trace": [
+      "CT05",
+      "RF07"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_filters_without_match_return_empty_list",
+    "name": "test_filters_without_match_return_empty_list",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.006,
+    "trace": [
+      "CT06",
+      "RF07"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_search_filter_is_case_insensitive",
+    "name": "test_search_filter_is_case_insensitive",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "NEW-05",
+      "RF07"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_update_task_changes_fields",
+    "name": "test_update_task_changes_fields",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "NEW-06",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_status_change_is_recorded_once_in_history",
+    "name": "test_status_change_is_recorded_once_in_history",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "CT29",
+      "RF06"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_status_change_with_invalid_value_returns_400",
+    "name": "test_status_change_with_invalid_value_returns_400",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.006,
+    "trace": [
+      "NEW-07",
+      "RF06",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_tasks_api.py::test_move_task_updates_column_and_position",
+    "name": "test_move_task_updates_column_and_position",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "NEW-08",
+      "RF06"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_tasks_api.py::test_get_unknown_task_returns_404",
+    "name": "test_get_unknown_task_returns_404",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-09",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_tasks_api.py::test_delete_task_returns_204_and_removes_resource",
+    "name": "test_delete_task_returns_204_and_removes_resource",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.005,
+    "trace": [
+      "NEW-10",
+      "RF05"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_team_members_api.py::test_create_member_generates_initials",
+    "name": "test_create_member_generates_initials",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "CT07",
+      "RF03"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_team_members_api.py::test_create_member_with_duplicate_email_ignoring_case_returns_409",
+    "name": "test_create_member_with_duplicate_email_ignoring_case_returns_409",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "CT08",
+      "RF03",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_team_members_api.py::test_create_member_with_invalid_field_returns_400[email-sem-arroba]",
+    "name": "test_create_member_with_invalid_field_returns_400[email-sem-arroba]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-11",
+      "RF03",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_team_members_api.py::test_create_member_with_invalid_field_returns_400[name-ab]",
+    "name": "test_create_member_with_invalid_field_returns_400[name-ab]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-11",
+      "RF03",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_team_members_api.py::test_create_member_with_invalid_field_returns_400[role-x]",
+    "name": "test_create_member_with_invalid_field_returns_400[role-x]",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-11",
+      "RF03",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_team_members_api.py::test_update_member_keeps_own_email_and_recalculates_initials",
+    "name": "test_update_member_keeps_own_email_and_recalculates_initials",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.002,
+    "trace": [
+      "NEW-12",
+      "RF03"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_team_members_api.py::test_delete_member_with_links_returns_409_with_counts",
+    "name": "test_delete_member_with_links_returns_409_with_counts",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT25",
+      "CT26",
+      "CT27",
+      "RF04"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_team_members_api.py::test_delete_member_without_links_returns_204",
+    "name": "test_delete_member_without_links_returns_204",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.003,
+    "trace": [
+      "CT28",
+      "RF04"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_team_members_api.py::test_delete_unknown_member_returns_404",
+    "name": "test_delete_unknown_member_returns_404",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-13",
+      "RF04",
+      "RF09"
+    ],
+    "negative": true
+  },
+  {
+    "id": "api/test_team_members_api.py::test_health_check_reports_healthy",
+    "name": "test_health_check_reports_healthy",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.001,
+    "trace": [
+      "NEW-14",
+      "RF09"
+    ],
+    "negative": false
+  },
+  {
+    "id": "api/test_team_members_api.py::test_dashboard_counts_new_overdue_task",
+    "name": "test_dashboard_counts_new_overdue_task",
+    "suite": "API",
+    "outcome": "passed",
+    "duration": 0.004,
+    "trace": [
+      "CT30",
+      "RF08"
+    ],
+    "negative": false
+  }
+]
