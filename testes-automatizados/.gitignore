@@ -1,0 +1,4 @@
+.venv-orbitboard-testes/
+__pycache__/
+.pytest_cache/
+assets/

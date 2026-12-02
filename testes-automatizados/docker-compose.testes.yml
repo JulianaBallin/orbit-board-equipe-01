@@ -1,0 +1,23 @@
+# Override de Compose usado somente nos testes automatizados.
+# Define limites de recursos, rotacao de logs e politica sem reinicio automatico.
+services:
+  backend:
+    restart: "no"
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+  frontend:
+    restart: "no"
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
