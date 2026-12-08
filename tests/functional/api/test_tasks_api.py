@@ -47,7 +47,14 @@ def test_create_task_for_unknown_project_is_rejected(api):
 @pytest.mark.trace("CT15", "CT16", "CT17", "CT18", "CT19", "CT20", "RF05")
 @pytest.mark.parametrize(
     ("hours", "expected"),
-    [(0, 400), (1, 201), (2, 201), (199, 201), (200, 201), (201, 400)],
+    [
+        pytest.param(0, 400, marks=pytest.mark.negative),
+        (1, 201),
+        (2, 201),
+        (199, 201),
+        (200, 201),
+        pytest.param(201, 400, marks=pytest.mark.negative),
+    ],
     ids=lambda value: f"{value}h",
 )
 def test_task_estimated_hours_boundaries(api, workspace, hours, expected):

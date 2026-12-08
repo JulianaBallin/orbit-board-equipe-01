@@ -61,7 +61,14 @@ def test_create_project_with_duplicate_name_ignoring_case_returns_409(api, works
 @pytest.mark.trace("CT09", "CT10", "CT11", "CT12", "CT13", "CT14", "RF01")
 @pytest.mark.parametrize(
     ("length", "expected"),
-    [(2, 400), (3, 201), (4, 201), (79, 201), (80, 201), (81, 400)],
+    [
+        pytest.param(2, 400, marks=pytest.mark.negative),
+        (3, 201),
+        (4, 201),
+        (79, 201),
+        (80, 201),
+        pytest.param(81, 400, marks=pytest.mark.negative),
+    ],
     ids=lambda value: str(value),
 )
 def test_project_name_length_boundaries(api, workspace, length, expected):
