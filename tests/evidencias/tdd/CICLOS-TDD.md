@@ -1,6 +1,7 @@
 # Evidência de TDD (red, green, refactor)
 
-Duas funcionalidades das ferramentas de teste foram desenvolvidas com o ciclo completo, e cada etapa é um commit separado no histórico da branch `main`. Para conferir: `git log --oneline --follow -- tests/unit/test_traceability.py tests/unit/test_latex.py`.
+Duas funcionalidades das ferramentas de teste foram desenvolvidas com o ciclo completo, e cada etapa é um commit separado no histórico da branch `main`. Para conferir: `git log --oneline --follow -- tests/unit/test_traceability.py`
+`git log --oneline --follow -- tests/unit/test_latex.py`.
 
 ## Ciclo 1: resumo de cobertura da rastreabilidade (`tooling.traceability.coverage_summary`)
 
