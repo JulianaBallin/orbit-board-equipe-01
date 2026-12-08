@@ -121,7 +121,7 @@ cd tests && .venv-orbitboard-testes/bin/pytest functional/ui --headed --slowmo 3
 | Independência | Cada teste cria os próprios dados por API com nomes únicos e remove tudo ao final (`workspace`) |
 | Sem esperas fixas | Somente asserções com espera automática do Playwright (`expect`) e `expect_response` |
 | Seletores estáveis | Papéis ARIA, rótulos de formulário e textos visíveis. Nenhum seletor por posição |
-| Cenários negativos | 18 testes marcados com `negative`: duplicidade, limites, vínculos, inexistência e entrada inválida |
+| Cenários negativos | 22 testes marcados com `negative`: duplicidade, limites, vínculos, inexistência e entrada inválida |
 | Valor limite | Parametrização dos limites de nome (2 a 81) e de estimativa (0 a 201) |
 | Paralelismo | A suíte passa com `pytest -n 2` (pytest-xdist) |
 | Segurança do ambiente | Override de Compose com `restart: "no"`, limite de memória, CPU, processos e rotação de logs |

@@ -9,7 +9,7 @@ Consolida as métricas da Entrega Única, os defeitos encontrados e a análise c
 | Testes funcionais de API | Aprovados / total | 44 / 44 | [relatório HTML](evidencias/api/relatorio.html), [JUnit](evidencias/api/junit.xml) |
 | Testes funcionais de UI | Aprovados / total | 15 / 15 | [relatório HTML](evidencias/ui/relatorio.html), [JUnit](evidencias/ui/junit.xml) |
 | Rastreabilidade | Casos manuais automatizados | 30 / 30 (CT01 a CT30) | [RASTREABILIDADE.md](RASTREABILIDADE.md) |
-| Cenários negativos | Testes negativos | 18 (14 de API e 4 de UI) | [resultados da API](evidencias/api/resultados.json) e [da UI](evidencias/ui/resultados.json) |
+| Cenários negativos | Testes negativos | 22 (18 de API e 4 de UI) | [resultados da API](evidencias/api/resultados.json) e [da UI](evidencias/ui/resultados.json) |
 | Estabilidade | Execuções consecutivas sem falha | 3, incluindo paralelo com `-n 2` | Relatório em PDF, seção Evidências |
 | Unidade das ferramentas (Python) | Testes / cobertura | 35 / 100% de instruções e ramos | [cobertura.txt](evidencias/unitarios/python/cobertura.txt) |
 | Unidade do frontend (vitest) | Testes / cobertura | 131 / 95,27% de instruções | [frontend-cobertura.txt](evidencias/unitarios/frontend-cobertura.txt) |
