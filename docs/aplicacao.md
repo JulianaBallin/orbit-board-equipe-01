@@ -4,7 +4,7 @@
 
 # Documentação da aplicação OrbitBoard
 
-Este documento reúne a descrição detalhada do OrbitBoard: funcionalidades, arquitetura, execução, rotas, API, configuração, estrutura e limitações. O [README principal](../README.mdx) foca nos testes funcionais automatizados da Entrega Única.
+Este documento reúne a descrição detalhada do OrbitBoard: funcionalidades, arquitetura, execução, rotas, API, configuração, estrutura e limitações. O [README principal](../README.md) foca nos testes funcionais automatizados da Entrega Única.
 
 | Tema | Seção |
 | --- | --- |
@@ -291,7 +291,7 @@ orbit-board-equipe-01/
 ├── .gitignore
 ├── Makefile
 ├── docker-compose.yml
-└── README.mdx
+└── README.md
 ```
 
 ---

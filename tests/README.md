@@ -144,4 +144,4 @@ tests/
 └── RELATORIO-QUALIDADE.md
 ```
 
-Status da entrega, evidências de cada item e a seção Extras estão no [README principal](../README.mdx).
+Status da entrega, evidências de cada item e a seção Extras estão no [README principal](../README.md).
